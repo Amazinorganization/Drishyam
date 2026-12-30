@@ -145,4 +145,10 @@ input[type=range].video-seek-slider::-webkit-slider-thumb {
 }
 input[type=range].video-seek-slider:hover::-webkit-slider-thumb { transform: scale(1.2); }
 
-@keyframes progress {\n  0% { transform: translateX(-110%); width: 38%; }\n  50% { transform: translateX(80%); width: 58%; }\n  100% { transform: translateX(260%); width: 38%; }\n}\n\n.pb-safe { padding-bottom: max(1rem, env(safe-area-inset-bottom, 1rem)); }
+@keyframes progress {
+  0% { transform: translateX(-110%); width: 38%; }
+  50% { transform: translateX(80%); width: 58%; }
+  100% { transform: translateX(260%); width: 38%; }
+}
+
+.pb-safe { padding-bottom: max(1rem, env(safe-area-inset-bottom, 1rem)); }
