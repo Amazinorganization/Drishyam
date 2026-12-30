@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff8ef"><meta name="description" content="Drishyam — भारत की कहानियाँ, आपकी आवाज़।">
+<title>Drishyam — एक मंच, कई कहानियाँ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Drishyam home"><img src="./drishyam-icon-1024-1.png" alt="Drishyam logo"><span>Drishyam</span></a>
+  <label class="searchbox"><span>⌕</span><input id="searchInput" placeholder="कहानियाँ खोजें..." aria-label="खोजें"></label>
+  <div class="top-actions"><button class="icon-btn" id="themeToggle" aria-label="थीम बदलें">☼</button><button class="icon-btn" aria-label="सूचनाएँ">♧<i class="dot"></i></button><button class="avatar small-avatar">A</button></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <nav class="main-nav">
+    <button class="nav-item active" data-page="home"><span>⌂</span> होम</button>
+    <button class="nav-item" data-page="discover"><span>⌕</span> खोजें</button>
+    <button class="nav-item" data-page="community"><span>♧</span> समुदाय</button>
+    <button class="nav-item" data-page="saved"><span>♡</span> संग्रह</button>
+  </nav>
+  <button class="create-side" id="openCreate"><span>＋</span> कुछ साझा करें</button>
+  <div class="side-bottom"><div class="mini-label">आपकी जगह</div><div class="side-note">भारत की हर आवाज़ के लिए एक मंच।</div><div class="side-foot">© 2026 Drishyam</div></div>
+</aside>
+<main id="mainContent">
+<section class="page active" id="page-home">
+  <div class="welcome-row"><div><div class="eyebrow">नमस्ते, आपका स्वागत है</div><h1>आज क्या <em>देखें?</em></h1><p class="muted">भारत की कहानियाँ, आपकी नज़र से।</p></div><div class="sun-mark" aria-hidden="true">✺</div></div>
+  <div class="stories" id="stories">
+    <button class="story add-story" id="storyAdd"><span class="story-ring add-ring">＋</span><small>आपकी कहानी</small></button>
+    <button class="story"><span class="story-ring"><img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?w=120&h=120&fit=crop" alt=""></span><small>Meera</small></button>
+    <button class="story"><span class="story-ring"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=120&h=120&fit=crop" alt=""></span><small>Raghav</small></button>
+    <button class="story"><span class="story-ring"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=120&h=120&fit=crop" alt=""></span><small>Kavya</small></button>
+    <button class="story"><span class="story-ring"><img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=120&h=120&fit=crop" alt=""></span><small>Arjun</small></button>
+    <button class="story"><span class="story-ring"><img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=120&h=120&fit=crop" alt=""></span><small>Prerna</small></button>
+  </div>
+  <div class="section-head"><div><span class="eyebrow">आपके लिए</span><h2>नई कहानियाँ</h2></div><div class="filter-pills"><button class="chip active">सब</button><button class="chip">वीडियो</button><button class="chip">फोटो</button></div></div>
+  <div class="feed-grid" id="feedGrid">
+    <article class="post-card" data-search="वाराणसी गंगा घाट सुबह यात्रा भारत">
+      <div class="post-image"><img src="https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=1000&auto=format&fit=crop" alt="वाराणसी के घाट"><span class="image-tag">यात्रा</span><button class="more-btn" aria-label="और विकल्प">•••</button></div>
+      <div class="post-content"><div class="post-author"><span class="avatar">R</span><div><b>Raghav Sharma</b><small>वाराणसी · 2 घंटे पहले</small></div><button class="follow-btn">＋ फ़ॉलो</button></div><h3>सुबह की पहली आरती और गंगा किनारे की शांति।</h3><p class="post-caption">कुछ पल ऐसे होते हैं जिन्हें बस महसूस किया जाता है।</p><div class="post-actions"><button class="like-btn">♡ <span>1.2k</span></button><button>▢ <span>84</span></button><button>↗ <span>साझा करें</span></button><button class="save-btn">♧</button></div></div>
+    </article>
+    <article class="post-card" data-search="लोक कला नृत्य संस्कृति राजस्थान">
+      <div class="post-image"><img src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?w=1000&auto=format&fit=crop" alt="भारतीय लोक उत्सव"><span class="image-tag">संस्कृति</span><button class="more-btn" aria-label="और विकल्प">•••</button></div>
+      <div class="post-content"><div class="post-author"><span class="avatar terracotta">M</span><div><b>Meera Joshi</b><small>जयपुर · 5 घंटे पहले</small></div><button class="follow-btn">＋ फ़ॉलो</button></div><h3>रंग, ताल और हमारी लोक परंपराएँ।</h3><p class="post-caption">हर क्षेत्र की अपनी धुन, हर धुन की अपनी कहानी।</p><div class="post-actions"><button class="like-btn">♡ <span>896</span></button><button>▢ <span>42</span></button><button>↗ <span>साझा करें</span></button><button class="save-btn">♧</button></div></div>
+    </article>
+    <article class="post-card wide-post" data-search="हिमालय पहाड़ प्रकृति सफर">
+      <div class="post-image"><img src="https://images.unsplash.com/photo- Himalaya" alt="प्रकृति का दृश्य" onerror="this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&auto=format&fit=crop'"><span class="image-tag">प्रकृति</span><button class="more-btn" aria-label="और विकल्प">•••</button></div>
+      <div class="post-content"><div class="post-author"><span class="avatar green">A</span><div><b>Ananya Verma</b><small>उत्तराखंड · कल</small></div><button class="follow-btn">＋ फ़ॉलो</button></div><h3>पहाड़ों में लौटकर हर बार खुद से मुलाकात होती है।</h3><p class="post-caption">इस सफर की कुछ झलकियाँ।</p><div class="post-actions"><button class="like-btn">♡ <span>2.4k</span></button><button>▢ <span>106</span></button><button>↗ <span>साझा करें</span></button><button class="save-btn">♧</button></div></div>
+    </article>
+  </div>
+</section>
+<section class="page" id="page-discover"><div class="page-heading"><span class="eyebrow">नई नज़र, नए अनुभव</span><h1>खोजें <em>भारत</em></h1><p class="muted">अपनी पसंद की कहानियों की दुनिया में जाएँ।</p></div><div class="discover-grid">
+<a class="discover-tile tile-large" href="#"><img src="https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=900&auto=format&fit=crop" alt=""><span>यात्रा और जगहें</span></a>
+<a class="discover-tile" href="#"><img src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?w=700&auto=format&fit=crop" alt=""><span>कला और संस्कृति</span></a>
+<a class="discover-tile" href="#"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&auto=format&fit=crop" alt=""><span>प्रकृति</span></a>
+<a class="discover-tile" href="#"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700&auto=format&fit=crop" alt=""><span>खाना और स्वाद</span></a>
+<a class="discover-tile" href="#"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=700&auto=format&fit=crop" alt=""><span>लोग और हुनर</span></a>
+</div></section>
+<section class="page" id="page-community"><div class="page-heading"><span class="eyebrow">मिलें, बात करें, जुड़ें</span><h1>हमारा <em>समुदाय</em></h1><p class="muted">विचार साझा करें और बातचीत शुरू करें।</p></div><div class="community-card"><div class="community-top"><span class="avatar">P</span><div><b>Priya Singh</b><small>लखनऊ · 1 घंटा पहले</small></div></div><h2>आपके शहर की ऐसी कौन-सी जगह है जिसे हर किसी को देखना चाहिए?</h2><p class="muted">अपनी पसंदीदा जगह और उसकी खासियत बताइए।</p><div class="poll-options"><button class="poll-option">पुराना शहर <span>42%</span></button><button class="poll-option">नदी किनारा <span>28%</span></button><button class="poll-option">स्थानीय बाज़ार <span>30%</span></button></div><div class="post-actions"><button>♡ 128</button><button>▢ 36 जवाब</button><button>↗ साझा करें</button></div></div><div class="community-card simple-card"><span class="eyebrow">आज की चर्चा</span><h2>नई पीढ़ी और भारतीय हस्तकला</h2><p class="muted">कारीगरों की कहानियाँ, सीख और नए विचार।</p><button class="outline-btn">चर्चा में शामिल हों</button></div></section>
+<section class="page" id="page-saved"><div class="page-heading"><span class="eyebrow">बाद के लिए</span><h1>आपका <em>संग्रह</em></h1><p class="muted">आपकी सहेजी हुई पोस्ट यहाँ मिलेंगी।</p></div><div id="savedList" class="saved-list"><div class="empty-state">♡<b>अभी कोई पोस्ट सेव नहीं है</b><small>पसंदीदा पोस्ट पर ♧ दबाएँ।</small></div></div></section>
+</main>
+<aside class="rightbar"><div class="culture-card"><span class="eyebrow">आज की झलक</span><img src="https://images.unsplash.com/photo-1514222134-b57cbb8ce073?w=700&auto=format&fit=crop" alt="भारतीय स्थापत्य"><h3>भारत की विविधता</h3><p>अलग बोलियाँ, अलग रंग—कहानियाँ एक से बढ़कर एक।</p></div><div class="suggest-card"><div class="section-head"><h3>जुड़ें इनसे</h3><span class="muted">सब देखें</span></div><div class="suggest-person"><span class="avatar terracotta">K</span><div><b>Kavya Nair</b><small>फ़ोटोग्राफ़ी</small></div><button class="plus-btn">＋</button></div><div class="suggest-person"><span class="avatar green">D</span><div><b>Dev Patel</b><small>खान-पान</small></div><button class="plus-btn">＋</button></div><div class="suggest-person"><span class="avatar blue">S</span><div><b>Sana Khan</b><small>कला और डिज़ाइन</small></div><button class="plus-btn">＋</button></div></div><div class="right-quote">“हर कहानी की अपनी एक रोशनी होती है।”<span>— Drishyam</span></div></aside>
+</div>
+<nav class="mobile-nav"><button class="active" data-page="home">⌂<small>होम</small></button><button data-page="discover">⌕<small>खोजें</small></button><button id="mobileCreate" class="mobile-create">＋</button><button data-page="community">♧<small>समुदाय</small></button><button data-page="saved">♡<small>संग्रह</small></button></nav>
+</div>
+<div class="modal-backdrop" id="createModal"><form class="create-modal" id="createForm"><button type="button" class="modal-close" id="closeCreate">×</button><span class="eyebrow">अपनी बात साझा करें</span><h2>नई पोस्ट</h2><textarea id="postText" placeholder="आप क्या साझा करना चाहते हैं?" required></textarea><label class="upload-label">＋ फोटो चुनें<input type="file" id="postImage" accept="image/*"></label><div id="imagePreview"></div><button class="primary-btn" type="submit">पोस्ट साझा करें</button></form></div>
+<script src="./app.js"></script>
+</body></html>
