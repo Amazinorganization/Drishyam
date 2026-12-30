@@ -252,7 +252,7 @@ function DrishyamAppContent() {
   const unreadNotificationsCount = notifications.filter((n) => !n.isRead).length;
 
   return (
-    <div className="min-h-screen bg-[#0B0F19] text-slate-100 flex flex-col antialiased">
+    <div className="min-h-screen bg-[#070b14] text-slate-100 flex flex-col antialiased">
       {/* Splash Startup Animation */}
       {showSplash && (
         <SplashExperience onComplete={() => setShowSplash(false)} minDurationMs={1000} />
@@ -301,7 +301,7 @@ function DrishyamAppContent() {
           {activeTab === 'home' && (
             <div id="homePage" className="space-y-6 animate-in fade-in duration-200">
               {/* Instagram-style 24-hr Stories Bar */}
-              <div className="rounded-3xl bg-slate-900/60 border border-slate-800/80 p-3">
+              <div className="glass-panel rounded-3xl p-3">
                 <StoriesBar
                   stories={stories}
                   onSelectStory={(idx) => setActiveStoryIndex(idx)}
@@ -471,7 +471,7 @@ function DrishyamAppContent() {
                   </div>
 
                   {/* Suggested Indian Creators Carousel */}
-                  <div className="p-5 rounded-3xl bg-slate-900/60 border border-slate-800/80 space-y-4">
+                  <div className="glass-panel rounded-3xl p-5 space-y-4">
                     <div className="flex items-center gap-2">
                       <Users className="w-5 h-5 text-cyan-400" />
                       <h3 className="font-brand text-base font-bold text-white">
