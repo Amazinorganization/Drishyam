@@ -4,36 +4,32 @@ import { STORAGE_KEYS } from '../services/storage';
 
 export function useTheme() {
   const [theme, setTheme] = useState<ThemeMode>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.THEME) as ThemeMode;
-    return saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'dark';
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.THEME) as ThemeMode | null;
+      return saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'system';
+    } catch {
+      return 'system';
+    }
   });
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.THEME, theme);
     const root = document.documentElement;
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
 
-    const applyTheme = (isDark: boolean) => {
-      if (isDark) {
-        root.classList.add('dark');
-        document.body.style.backgroundColor = '#0B0F19';
-        document.body.style.color = '#F8FAFC';
-      } else {
-        root.classList.remove('dark');
-        document.body.style.backgroundColor = '#F8FAFC';
-        document.body.style.color = '#0F172A';
-      }
+    const applyTheme = () => {
+      const resolved = theme === 'system' ? (media.matches ? 'dark' : 'light') : theme;
+      root.classList.toggle('dark', resolved === 'dark');
+      root.dataset.theme = resolved;
+      root.style.colorScheme = resolved;
+      document.body.dataset.theme = resolved;
     };
 
-    if (theme === 'system') {
-      const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      applyTheme(systemDark);
+    try { localStorage.setItem(STORAGE_KEYS.THEME, theme); } catch { /* Session-only fallback. */ }
+    applyTheme();
 
-      const listener = (e: MediaQueryListEvent) => applyTheme(e.matches);
-      const media = window.matchMedia('(prefers-color-scheme: dark)');
-      media.addEventListener('change', listener);
-      return () => media.removeEventListener('change', listener);
-    } else {
-      applyTheme(theme === 'dark');
+    if (theme === 'system') {
+      media.addEventListener('change', applyTheme);
+      return () => media.removeEventListener('change', applyTheme);
     }
   }, [theme]);
 
