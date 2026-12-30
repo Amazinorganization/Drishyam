@@ -252,7 +252,7 @@ function DrishyamAppContent() {
   const unreadNotificationsCount = notifications.filter((n) => !n.isRead).length;
 
   return (
-    <div className="min-h-screen bg-[#070b14] text-slate-100 flex flex-col antialiased">
+    <div className="min-h-screen bg-[var(--app-bg)] text-[var(--app-text)] flex flex-col antialiased">
       {/* Splash Startup Animation */}
       {showSplash && (
         <SplashExperience onComplete={() => setShowSplash(false)} minDurationMs={1000} />
