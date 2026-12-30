@@ -1,16 +1,6 @@
 import React from 'react';
 import {
-  Home,
-  Smartphone,
-  Compass,
-  Users,
-  Clock,
-  Bookmark,
-  ThumbsUp,
-  Sparkles,
-  Settings,
-  Shield,
-  FolderPlus
+  Home, Smartphone, Compass, Clock, Bookmark, Sparkles, Settings, Shield
 } from 'lucide-react';
 import { UserProfile } from '../../types';
 
@@ -23,136 +13,44 @@ interface DesktopSidebarProps {
 }
 
 export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
-  currentTab,
-  onSelectTab,
-  onOpenSettings,
-  onOpenAdmin,
-  user
+  currentTab, onSelectTab, onOpenSettings, onOpenAdmin, user
 }) => {
+  const navItem = (active: boolean) => `group flex w-full items-center gap-3.5 rounded-2xl px-3.5 py-3 text-xs font-semibold transition-all active:scale-[.98] ${active ? 'border border-amber-300/20 bg-gradient-to-r from-amber-400/15 to-orange-400/5 text-amber-200 shadow-[inset_3px_0_0_#fbbf24]' : 'border border-transparent text-slate-400 hover:border-white/5 hover:bg-white/[.045] hover:text-white'}`;
+
   return (
-    <aside className="hidden lg:flex flex-col w-60 shrink-0 h-[calc(100vh-3.75rem)] sticky top-[3.75rem] border-r border-slate-800/80 p-3 bg-[#0B0F19]/60 overflow-y-auto select-none space-y-6">
-      {/* Primary Navigation Section */}
-      <div className="space-y-1">
-        <button
-          onClick={() => onSelectTab('home')}
-          className={`w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition ${
-            currentTab === 'home'
-              ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/10'
-              : 'text-slate-300 hover:text-white hover:bg-slate-900'
-          }`}
-        >
-          <Home className="w-4 h-4 stroke-[2.5]" />
-          <span>Home Feed</span>
-        </button>
-
-        <button
-          onClick={() => onSelectTab('shorts')}
-          className={`w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition ${
-            currentTab === 'shorts'
-              ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/10'
-              : 'text-slate-300 hover:text-white hover:bg-slate-900'
-          }`}
-        >
-          <Smartphone className="w-4 h-4 stroke-[2.5]" />
-          <span>DRISHYAM Shorts</span>
-        </button>
-
-        <button
-          onClick={() => onSelectTab('explore')}
-          className={`w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition ${
-            currentTab === 'explore'
-              ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/10'
-              : 'text-slate-300 hover:text-white hover:bg-slate-900'
-          }`}
-        >
-          <Compass className="w-4 h-4 stroke-[2.5]" />
-          <span>Explore Hubs</span>
-        </button>
+    <aside className="glass-nav sticky top-[4.1rem] hidden h-[calc(100vh-4.1rem)] w-[248px] shrink-0 flex-col space-y-6 overflow-y-auto border-r border-y-0 border-l-0 p-4 lg:flex">
+      <div className="space-y-1.5">
+        <p className="mb-2 px-3 text-[9px] font-extrabold uppercase tracking-[.22em] text-slate-600">Discover</p>
+        <button onClick={() => onSelectTab('home')} className={navItem(currentTab === 'home')}><Home className="h-[17px] w-[17px]" /><span>Home Feed</span></button>
+        <button onClick={() => onSelectTab('shorts')} className={navItem(currentTab === 'shorts')}><Smartphone className="h-[17px] w-[17px]" /><span>DRISHYAM Shorts</span><span className="ml-auto rounded-md bg-rose-400/10 px-1.5 py-1 text-[8px] font-black uppercase tracking-wider text-rose-300">New</span></button>
+        <button onClick={() => onSelectTab('explore')} className={navItem(currentTab === 'explore')}><Compass className="h-[17px] w-[17px]" /><span>Explore Hubs</span></button>
       </div>
 
-      <div className="h-px bg-slate-800/80" />
+      <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
-      {/* Library & Personal Content */}
-      <div className="space-y-1">
-        <div className="px-3.5 py-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-          Library
-        </div>
-
-        <button
-          onClick={() => onSelectTab('profile')}
-          className={`w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition ${
-            currentTab === 'profile'
-              ? 'bg-amber-500 text-slate-950 shadow-md'
-              : 'text-slate-300 hover:text-white hover:bg-slate-900'
-          }`}
-        >
-          <img
-            src={user.avatar}
-            alt="You"
-            className="w-4 h-4 rounded-full object-cover shrink-0"
-            referrerPolicy="no-referrer"
-          />
+      <div className="space-y-1.5">
+        <p className="mb-2 px-3 text-[9px] font-extrabold uppercase tracking-[.22em] text-slate-600">Your space</p>
+        <button onClick={() => onSelectTab('profile')} className={navItem(currentTab === 'profile')}>
+          <img src={user.avatar} alt="" className="h-5 w-5 shrink-0 rounded-full object-cover ring-1 ring-white/20" referrerPolicy="no-referrer" />
           <span>Your Channel</span>
         </button>
-
-        <button
-          onClick={() => onSelectTab('profile')}
-          className="w-full flex items-center gap-3.5 px-3.5 py-2 rounded-2xl text-xs text-slate-400 hover:text-white hover:bg-slate-900 transition"
-        >
-          <Clock className="w-4 h-4 text-slate-500" />
-          <span>Watch History</span>
-        </button>
-
-        <button
-          onClick={() => onSelectTab('profile')}
-          className="w-full flex items-center gap-3.5 px-3.5 py-2 rounded-2xl text-xs text-slate-400 hover:text-white hover:bg-slate-900 transition"
-        >
-          <Bookmark className="w-4 h-4 text-slate-500" />
-          <span>Saved & Watch Later</span>
-        </button>
+        <button onClick={() => onSelectTab('profile')} className={navItem(false)}><Clock className="h-[17px] w-[17px] text-slate-500" /><span>Watch History</span></button>
+        <button onClick={() => onSelectTab('profile')} className={navItem(false)}><Bookmark className="h-[17px] w-[17px] text-slate-500" /><span>Saved & Watch Later</span></button>
       </div>
 
-      <div className="h-px bg-slate-800/80" />
+      <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
-      {/* Creator & Admin Tools */}
-      <div className="space-y-1">
-        <div className="px-3.5 py-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-          Platform Tools
-        </div>
-
-        <button
-          onClick={() => onSelectTab('studio')}
-          className={`w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition ${
-            currentTab === 'studio'
-              ? 'bg-amber-500 text-slate-950 shadow-md'
-              : 'text-amber-400 hover:bg-slate-900'
-          }`}
-        >
-          <Sparkles className="w-4 h-4" />
-          <span>Creator Studio</span>
-        </button>
-
-        <button
-          onClick={onOpenAdmin}
-          className="w-full flex items-center gap-3.5 px-3.5 py-2 rounded-2xl text-xs text-rose-400/90 hover:text-rose-300 hover:bg-slate-900 transition"
-        >
-          <Shield className="w-4 h-4" />
-          <span>Trust & Moderation</span>
-        </button>
-
-        <button
-          onClick={onOpenSettings}
-          className="w-full flex items-center gap-3.5 px-3.5 py-2 rounded-2xl text-xs text-slate-400 hover:text-white hover:bg-slate-900 transition"
-        >
-          <Settings className="w-4 h-4 text-slate-500" />
-          <span>Settings</span>
-        </button>
+      <div className="space-y-1.5">
+        <p className="mb-2 px-3 text-[9px] font-extrabold uppercase tracking-[.22em] text-slate-600">Creator tools</p>
+        <button onClick={() => onSelectTab('studio')} className={navItem(currentTab === 'studio')}><Sparkles className="h-[17px] w-[17px] text-amber-300" /><span>Creator Studio</span></button>
+        <button onClick={onOpenAdmin} className="flex w-full items-center gap-3.5 rounded-2xl border border-transparent px-3.5 py-3 text-xs font-semibold text-rose-300/80 transition hover:border-rose-300/10 hover:bg-rose-400/[.06] hover:text-rose-200 active:scale-[.98]"><Shield className="h-[17px] w-[17px]" /><span>Trust & Moderation</span></button>
+        <button onClick={onOpenSettings} className={navItem(false)}><Settings className="h-[17px] w-[17px] text-slate-500" /><span>Settings</span></button>
       </div>
 
-      {/* Footer Branding Info */}
-      <div className="pt-4 text-[10px] text-slate-500 px-3.5 space-y-1">
-        <p className="font-semibold text-slate-400">DRISHYAM Bharat Ecosystem</p>
-        <p>© 2026 DRISHYAM India Inc.</p>
+      <div className="mt-auto rounded-2xl border border-white/[.07] bg-white/[.025] p-3">
+        <p className="text-[10px] font-extrabold tracking-wide text-slate-300">DRISHYAM BHARAT</p>
+        <p className="mt-1 text-[9px] leading-relaxed text-slate-600">A world of stories, made for everyone.</p>
+        <p className="mt-3 text-[9px] text-slate-700">© 2026 DRISHYAM</p>
       </div>
     </aside>
   );
