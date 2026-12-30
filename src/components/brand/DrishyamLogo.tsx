@@ -14,65 +14,60 @@ export const DrishyamLogo: React.FC<DrishyamLogoProps> = ({
   onClick
 }) => {
   const sizeMap = {
-    sm: { icon: 'w-7 h-7', text: 'text-lg', badge: 'text-[9px]' },
-    md: { icon: 'w-9 h-9', text: 'text-xl', badge: 'text-[10px]' },
-    lg: { icon: 'w-12 h-12', text: 'text-2xl', badge: 'text-[11px]' },
-    xl: { icon: 'w-16 h-16', text: 'text-4xl', badge: 'text-xs' }
+    sm: { icon: 'w-8 h-8', text: 'text-base' },
+    md: { icon: 'w-10 h-10', text: 'text-xl' },
+    lg: { icon: 'w-12 h-12', text: 'text-2xl' },
+    xl: { icon: 'w-20 h-20', text: 'text-4xl' }
   };
-
   const currentSize = sizeMap[size];
 
   return (
     <div
       onClick={onClick}
-      className={`inline-flex items-center gap-2.5 select-none ${onClick ? 'cursor-pointer hover:opacity-90 transition-opacity' : ''} ${className}`}
-      role="banner"
-      aria-label="DRISHYAM Home"
+      className={`inline-flex items-center gap-2.5 select-none ${onClick ? 'cursor-pointer group' : ''} ${className}`}
+      role={onClick ? 'button' : 'img'}
+      aria-label="DRISHYAM Bharat"
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={onClick ? (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          onClick();
+        }
+      } : undefined}
     >
-      {/* Aperture Iris Mandala Icon */}
-      <div className={`relative ${currentSize.icon} shrink-0 flex items-center justify-center`}>
-        <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-[0_2px_8px_rgba(255,122,0,0.35)]">
+      <div className={`relative ${currentSize.icon} shrink-0 flex items-center justify-center rounded-[30%] bg-slate-950/80 ring-1 ring-white/10 brand-glow overflow-hidden`}>
+        <div className="absolute inset-0 bg-gradient-to-br from-amber-400/20 via-transparent to-cyan-400/15" />
+        <svg viewBox="0 0 100 100" className="relative w-[88%] h-[88%] drop-shadow-[0_3px_12px_rgba(245,158,11,0.28)]" aria-hidden="true">
           <defs>
-            <linearGradient id="logoSaffron" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#FF5722" />
-              <stop offset="50%" stopColor="#FF8F00" />
-              <stop offset="100%" stopColor="#FFA000" />
+            <linearGradient id="drishyam-mark-gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FDE68A" />
+              <stop offset="48%" stopColor="#F59E0B" />
+              <stop offset="100%" stopColor="#EA580C" />
             </linearGradient>
-            <linearGradient id="logoCenter" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#0EA5E9" />
-              <stop offset="100%" stopColor="#06B6D4" />
+            <linearGradient id="drishyam-mark-cyan" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stopColor="#22D3EE" />
+              <stop offset="100%" stopColor="#60A5FA" />
             </linearGradient>
           </defs>
-
-          {/* Outer Lens Ring */}
-          <circle cx="50" cy="50" r="46" fill="none" stroke="url(#logoSaffron)" strokeWidth="6" />
-
-          {/* Dynamic Shutter Blades (Aperture) */}
-          <path d="M50 12 L72 32 L58 48 Z" fill="url(#logoSaffron)" opacity="0.95" />
-          <path d="M88 50 L68 72 L52 58 Z" fill="url(#logoSaffron)" opacity="0.9" />
-          <path d="M50 88 L28 68 L42 52 Z" fill="url(#logoSaffron)" opacity="0.95" />
-          <path d="M12 50 L32 28 L48 42 Z" fill="url(#logoSaffron)" opacity="0.9" />
-
-          {/* Vision Core (Pupil + Play Triangle) */}
-          <circle cx="50" cy="50" r="19" fill="#0B0F19" stroke="url(#logoCenter)" strokeWidth="2.5" />
-          <polygon points="46,42 46,58 60,50" fill="#FFFFFF" />
-
-          {/* Saffron spark */}
-          <circle cx="70" cy="24" r="3.5" fill="#FFD700" />
+          <circle cx="50" cy="50" r="44" fill="none" stroke="url(#drishyam-mark-gold)" strokeWidth="5.5" />
+          <circle cx="50" cy="50" r="35" fill="none" stroke="rgba(255,255,255,.16)" strokeWidth="1.5" strokeDasharray="3 5" />
+          <path d="M50 13 L72 34 L57 48 Z" fill="url(#drishyam-mark-gold)" />
+          <path d="M87 50 L66 72 L52 57 Z" fill="url(#drishyam-mark-gold)" opacity=".92" />
+          <path d="M50 87 L28 66 L43 52 Z" fill="url(#drishyam-mark-gold)" />
+          <path d="M13 50 L34 28 L48 43 Z" fill="url(#drishyam-mark-gold)" opacity=".92" />
+          <circle cx="50" cy="50" r="18" fill="#0B1220" stroke="url(#drishyam-mark-cyan)" strokeWidth="3" />
+          <path d="M46 40 L46 60 L62 50 Z" fill="#F8FAFC" />
+          <circle cx="72" cy="23" r="3" fill="#FDE68A" />
         </svg>
       </div>
 
-      {/* Brand Typography */}
       {showText && (
-        <div className="flex flex-col leading-none">
-          <div className="flex items-center gap-1.5">
-            <span className={`font-brand font-black tracking-tight text-white dark:text-white ${currentSize.text}`}>
-              DRISHYAM
-            </span>
-            <span className="font-semibold text-amber-500 tracking-wider text-[11px] uppercase">
-              BHARAT
-            </span>
+        <div className="flex flex-col leading-none gap-1">
+          <div className="flex items-baseline gap-1.5">
+            <span className={`font-brand font-extrabold tracking-[-0.055em] text-white ${currentSize.text}`}>DRISHYAM</span>
+            <span className="text-[9px] sm:text-[10px] font-extrabold tracking-[.19em] text-amber-400">BHARAT</span>
           </div>
+          <span className="text-[8px] sm:text-[9px] font-semibold tracking-[.2em] uppercase text-slate-500">A world of stories</span>
         </div>
       )}
     </div>
