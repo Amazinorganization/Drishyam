@@ -1,8 +1,0 @@
-{
-  "appId": "com.drishyam.app",
-  "appName": "Drishyam",
-  "webDir": "dist",
-  "server": {
-    "androidScheme": "https"
-  }
-}
